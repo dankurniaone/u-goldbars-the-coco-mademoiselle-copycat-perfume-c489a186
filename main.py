@@ -1,22 +1,21 @@
 import os
 
-ENTRY = """Coco-style solid perfume balm (15 ml tin, 20 min)
-Need: 2 tsp jojoba oil, 1 tsp beeswax pellets, heatproof jar, pan of hot water, fragrance oils. No alcohol.
-1. Melt jojoba and beeswax in the jar in hot water, off the heat, stir until clear.
-2. Jar out. Stir in the base: 6 drops patchouli, 3 vetiver, 5 vanilla, 5 white musk.
-3. Add the heart: 8 drops May rose, 6 jasmine, 4 lychee, which keeps the flowers fresh, not powdery.
-4. Finish with the top, last so heat cannot cook it off: 8 drops Sicilian orange, 6 bergamot.
-5. Pour into the tin, leave open 30 minutes to set, then lid. Wear it today: warm a fingertip on it, press to wrists and neck. Citrus opens bright, rose and jasmine bloom, then the patchouli base settles for hours.
-Too soft? Remelt with more beeswax. Too firm? Add jojoba."""
+TEXT = """Mademoiselle Weekend, a 30 ml spray you mix in one afternoon.
+You need: a small spray bottle, 25 ml plain vodka, 1 tsp distilled water, essential oils, vanilla extract, a teaspoon of lychee syrup.
+1. Base first, so it anchors: 6 drops patchouli, 3 vetiver, 4 vanilla extract, 5 white musk fragrance oil. Shake 20 seconds.
+2. Heart: 6 drops rose, 5 jasmine, stir in the lychee syrup for that juicy lift. Shake again.
+3. Top last, so the citrus stays bright: 8 drops sweet orange (the Sicilian sparkle), 6 bergamot. Add the water, shake hard.
+4. Rest it overnight in a dark cupboard, shake once in the morning, and spray. Patch-test on your wrist first.
+Bright orange opening, rose-jasmine heart with a lychee wink, warm patchouli-vanilla drydown. Keeps about a month; shake before each use."""
 
 
 def main():
-    assert 1 <= len(ENTRY) <= 800, len(ENTRY)
-    assert ENTRY.strip()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
+    assert 1 <= len(TEXT) <= 800, len(TEXT)
+    assert "  " not in TEXT and TEXT == TEXT.strip()
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
